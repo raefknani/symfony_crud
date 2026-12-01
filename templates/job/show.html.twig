@@ -1,0 +1,54 @@
+{% extends 'template_job.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Détail job
+{% endblock %}
+
+{% block body %}
+	<h3>Détail du job</h3>
+
+	{% if job %}
+		<ul>
+			<li>Entreprise :
+				{{ job.company }}</li>
+			<li>Type :
+				{{ job.type }}</li>
+			<li>Description :
+				{{ job.description }}</li>
+			<li>Email :
+				{{ job.email }}</li>
+			<li>Expire le :
+				{{ job.expiresAt|date('d/m/Y') }}</li>
+			{% if job.image %}
+				<li>
+					<img src="{{ job.image.url }}" width="150" height="150" alt="{{ job.image.alt }}"></li>
+			{% endif %}
+		</ul>
+		{% if candidatures is not empty %}
+			<h4>Candidatures :</h4>
+			<ul>
+				{% for candidature in candidatures %}
+					<li>Nom et Prenom :
+						{{ candidature.candidat }}
+					</li>
+
+					Contenue :
+					{{ candidature.contenu }}
+					<br>
+					Date de dépôt :
+					{{ candidature.date|date('d/m/Y') }}
+
+
+				{% endfor %}
+			</ul>
+		{% else %}
+			<p>Aucune candidature pour ce job.</p>
+		{% endif %}
+	{% else %}
+		<p>Aucun job trouvé.</p>
+	{% endif %}
+{% endblock %}
+
+
+

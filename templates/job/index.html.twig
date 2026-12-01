@@ -1,0 +1,39 @@
+{% extends 'template_job.html.twig' %}
+
+{% block title %}
+    {{ parent() }} - Liste des  job
+{% endblock %}
+
+{% block body %}
+    <h3>Listes des offres</h3>
+<table class="table table-bordred">
+    <thead>
+        <tr>
+           
+            <th>Type</th>
+             <th>Company</th>
+               <th>Email</th>
+            <th>Description</th>
+            <th>date expiration</th>
+        </tr>
+    </thead>
+    <tbody>
+      
+      {% for job in jobs %}
+            <tr> 
+                
+                <td>{{ job.type }}  </td>
+                <td> {{ job.company }}  </td>
+                   <td> {{ job.email }} </td>
+                <td>  {{ job.description }}</td>
+              
+                <td>{{ job.expiresAt|date('d/m/Y') }}</td>
+            </tr>
+
+
+           
+      
+        {% endfor %}
+</table>
+   
+{% endblock %}
