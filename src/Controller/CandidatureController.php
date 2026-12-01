@@ -27,6 +27,19 @@ final class CandidatureController extends AbstractController
         ]);
     }
     }
+    #[Route('/candidature/detail/{id}', name: 'detail_candidature')]
+    public function detailCandidature(EntityManagerInterface $em, int $id): Response
+    {
+        $cand = $em->getRepository(Candidature::class)->find($id);
+        if (!$cand) {
+            throw $this->createNotFoundException('Candidature non trouvée');
+        }
+
+        return $this->render('candidature/detail.html.twig', [
+            'candidature' => $cand
+        ]);
+    }
+    
     #[Route('/job/create', name: 'add_job_form')]
     public function createjob(): Response
     {
@@ -63,5 +76,53 @@ final class CandidatureController extends AbstractController
         return $this->render('candidature/add.html.twig', [
             'form' => $form->createView()
         ]);
+    }
+    
+    #[Route('/candidature/edit/{id}', name: 'edit_candidature_form')]
+    public function editCandidature(Request $request, EntityManagerInterface $em, int $id): Response
+    {
+        $cand = $em->getRepository(Candidature::class)->find($id);
+        if (!$cand) {
+            throw $this->createNotFoundException('Candidature non trouvée');
+        }
+
+        $formbuilder = $this->createFormBuilder($cand);
+        $formbuilder->add('candidat', TextType::class,['label' => 'Nom du candidat: '])
+            ->add('contenu', TextType::class)
+            ->add('date', DateType::class)
+            ->add('job', EntityType::class,[
+                'class' => Job::class,
+                'choice_label' => 'description'
+            ])
+            ->add('valider', SubmitType::class);
+
+        $form = $formbuilder->getForm();
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            $this->addFlash('success', 'Candidature modifiée avec succès');
+
+            return $this->redirectToRoute('app_candidature');
+        }
+        return $this->render('candidature/edit.html.twig', [
+            'form' => $form->createView()
+        ]);
+    }
+    #[Route('/candidature/delete/{id}', name: 'delete_candidature')]
+    public function deleteCandidature(EntityManagerInterface $em, int $id): Response
+    {
+        $cand = $em->getRepository(Candidature::class)->find($id);
+        if (!$cand) {
+            throw $this->createNotFoundException('Candidature non trouvée');
+        }
+
+        $em->remove($cand);
+        $em->flush();
+
+        $this->addFlash('success', 'Candidature supprimée avec succès');
+
+        return $this->redirectToRoute('app_candidature');
     }
 }

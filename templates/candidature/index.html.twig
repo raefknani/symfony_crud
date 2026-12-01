@@ -29,8 +29,8 @@
 					<td>{{ candidature.job.description }}</td>
 					<td>
 						<a class="btn btn-info" href="">Detail</a>
-						<a class="btn btn-warning" href="">Modifier</a>
-						<a class="btn btn-danger" href="">Supprimer</a>
+						<a class="btn btn-warning" href="{{ path('edit_candidature_form', {'id': candidature.id}) }}">Modifier</a>
+						<a class="btn btn-danger" href="{{ path('delete_candidature', {'id': candidature.id}) }}">Supprimer</a>
 
 					</td>
 				</tr>
